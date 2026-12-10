@@ -143,7 +143,7 @@ def main():
         args=TrainingArguments(
             output_dir=str(OUTPUT), num_train_epochs=1, max_steps=-1,
             per_device_train_batch_size=1, gradient_accumulation_steps=8,
-            optim='adamw_torch', learning_rate=2e-4, lr_scheduler_type='cosine', warmup_ratio=0.03,
+            optim='adamw_torch', learning_rate=2e-4, lr_scheduler_type='cosine', warmup_steps=0.03,
             bf16=bf16, fp16=not bf16, gradient_checkpointing=True,
             gradient_checkpointing_kwargs={'use_reentrant': False},
             logging_steps=10, save_strategy='no', report_to='none',
