@@ -77,10 +77,11 @@ def failed_cases(dev) -> dict:
         prd_edit = extract_edits(TOKEN.findall(normalize(source)), TOKEN.findall(normalize(prd)))
         gt_prd_edit = extract_edits(TOKEN.findall(normalize(source)), TOKEN.findall(normalize(target)))
         if prd_edit != gt_prd_edit:
+            row_id = int(row_id)
             if row_id not in fails:
                 fails[row_id] = []
-            fails[row_id].append(gt_prd_edit)
-            fails[row_id].append(prd_edit)
+            fails[row_id].append(sorted(gt_prd_edit))
+            fails[row_id].append(sorted(prd_edit))
 
     return fails
 
