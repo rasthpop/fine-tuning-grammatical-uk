@@ -35,28 +35,13 @@ Despite the baseline results I tried to normalize the submission post hoc, just 
 Since Qwen outperformed Mamay, I've proceeded to finetune it only due to limited time. Once again I used the starter notebook for fine-tuning. Although the model improved, I messed up the error examples export, and it threw an exception :(. Luckily, the submission file survived and submission gave an overall score of 0.52 on the public leaderboard.
 
 
-
-
 ## Further experiemnts 1:
+For additional experiments I thought of using a different model, and surfing through some UNLP papers I have managed to find an OmniGEC-Minimal-8B which was finetuned on OmniGEC. I know, this is a textbook example of data leakage (or not?), since test set has omni-gec samples and this is probably something you want to iterate on your next assignment document but the zero-shot itself gave me 0.
 
-### Why this model
-
-### 6.2 Running on Modal
-
-### 6.3 Zero-shot
-
-### 6.4 Fine-tuning
-
-### 6.5 Prompt enhancement
-
-### 6.6 Normalization
+Comparing with zero-shot qwen, it produced less false positive edits, which was one of the main gains for the score. After that I decided to fine-tune it with the same LoRA config as Qwen, for one epoch, this was beneficiary since it contained ua-gec. Public leaderboard score went to up 0.56, best submission so far.
 
 ## Further experiments 2:
+As for reference I've decided to try the findings of Kateryna Karpo and Artem Chernodub ([How Far Can Prompting Go for Minimal-Edit Ukrainian Grammatical
+Error Correction?](https://aclanthology.org/2026.unlp-1.13.pdf))
+Where they tried different prompt strategies mostly on commercial models. I wrote a longer prompt with explicit rules on what not to change (style, quotes, dashes, word order) and fine-tuned again. This time the performance was worse, I did not get failure examples, but most likely prompts were too specific and made the model make false positive corrections. 
 
-### Scores
-
-### What worked
-
-### What did not work 
-
-## Conclusions
