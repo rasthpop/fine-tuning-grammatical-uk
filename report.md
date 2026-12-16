@@ -1,0 +1,62 @@
+# Fine-tuning for Ukrainian Grammatical Error Correction
+_Prepared by: Taras Kopach_
+## Task
+This assignment focuses on grammatical error correction on ukrainian corpora by finetuning open weight LLMs (under 8B parameters). Model's corrections are evaluated by edit F1 score.
+## EDA
+Before any work could be done I had to run a data exploration flow on the train set. Pushing just from the data card the corpora were known. Train samples only contained a portion of UA-GEC, whereas the test set had some Omni-GEC samples.
+
+
+![](assets/eda/length_distribution.png)
+Length distribution said that most samples are around 700-800 words long. Longest sample contained 5924 tokens.
+
+Below, an edit distance distribution is presented. It counts how many samples were edited by measure the amount edited tokens. Most edits are minor so that means this GEC corpus focused on grammatical case and small changes of words like "із, з" or punctuation.
+
+![](assets/eda/edit_distance.png)
+
+In more detail: the most common token substitutions are presented, from most frequent to least
+![](assets/eda/token_substitutions.png)
+
+Normalization also matters, there are different variants the same symbols, so this fact needs to be taken into consideration. 
+
+![](assets/eda/symbol_variants.png)
+
+Despite that, there are samples that had no edits at all, these cases were dropped later on.
+
+## Baselines
+Before any finetuning could be applied a baseline has to be measure. The methodology written out in the kaggle competition requested a model under 8B parameters, so I've decided to use Qwen and Mamay on 4 billion params.
+For the code I used the base components from the starter notebook, removed the finetuning part, and worked with some validation split eval.
+
+As a result, qwen gave a better score of 0.38, Mamay fumbled it and gave 0.18 on the public leaderboard.
+
+#### Output normalization
+Despite the baseline results I tried to normalize the submission post hoc, just by replacing the quircky non ascii symbols. I increased the public leaderboard submission for qwen by 0.01, which is neat.
+
+## Fine-tuning Qwen3-4B
+Since Qwen outperformed Mamay, I've proceeded to finetune it only due to limited time. Once again I used the starter notebook for fine-tuning. Although the model improved, I messed up the error examples export, and it threw an exception :(. Luckily, the submission file survived and submission gave an overall score of 0.52 on the public leaderboard.
+
+
+
+
+## Further experiemnts 1:
+
+### Why this model
+
+### 6.2 Running on Modal
+
+### 6.3 Zero-shot
+
+### 6.4 Fine-tuning
+
+### 6.5 Prompt enhancement
+
+### 6.6 Normalization
+
+## Further experiments 2:
+
+### Scores
+
+### What worked
+
+### What did not work 
+
+## Conclusions
